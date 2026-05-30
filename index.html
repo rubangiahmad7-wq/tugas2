@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deteksi Wajah</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <h1>Website Deteksi Wajah</h1>
+        <p>Gunakan kamera atau unggah gambar untuk mendeteksi wajah secara real-time.</p>
+      </header>
+
+      <section class="controls">
+        <button id="startButton">Mulai Kamera</button>
+        <button id="stopButton" disabled>Hentikan Kamera</button>
+        <input id="imageUpload" type="file" accept="image/*" />
+      </section>
+
+      <section class="viewer">
+        <div class="video-card">
+          <video id="video" autoplay muted playsinline></video>
+          <img id="imagePreview" alt="Pratinjau gambar" class="media-preview" />
+          <canvas id="overlay"></canvas>
+        </div>
+      </section>
+
+      <section class="status-panel">
+        <p id="status">Memuat model deteksi wajah...</p>
+      </section>
+
+      <footer>
+        <p>Teknologi: face-api.js dan WebRTC</p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

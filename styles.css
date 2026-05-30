@@ -1,0 +1,135 @@
+:root {
+  --bg: #0b1220;
+  --surface: #141d2f;
+  --accent: #4d76ff;
+  --text: #f5f7ff;
+  --muted: #9bb0d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #0f172a 0%, #081029 100%);
+  color: var(--text);
+}
+
+.page {
+  min-height: 100vh;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+
+.hero p {
+  margin: 1rem auto 0;
+  max-width: 760px;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.controls button,
+.controls input[type="file"] {
+  border: none;
+  border-radius: 14px;
+  padding: 0.95rem 1.25rem;
+  font-size: 1rem;
+}
+
+.controls button {
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.controls input[type="file"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.viewer {
+  display: grid;
+  place-items: center;
+}
+
+.video-card {
+  position: relative;
+  width: min(100%, 720px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+video,
+.media-preview,
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.media-preview {
+  display: none;
+  object-fit: contain;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.status-panel {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 560px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
